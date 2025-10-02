@@ -1,0 +1,14 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "bun run index.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.528.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.1",
+    "@types/bun": "^1.2.23"
+  }
+}

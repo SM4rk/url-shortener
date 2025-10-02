@@ -1,0 +1,47 @@
+services:
+  dynamodb:
+    image: amazon/dynamodb-local
+    ports:
+      - "8000:8000"
+    command: -jar DynamoDBLocal.jar -sharedDb
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -sI http://localhost:8000/']
+      interval: 1s
+      timeout: 30s
+      retries: 10
+
+  dynamodb-admin:
+    image: aaronshaf/dynamodb-admin
+    environment:
+      - DYNAMO_ENDPOINT=http://dynamodb:8000
+    ports:
+      - 8001:8001
+    depends_on:
+      dynamodb:
+        condition: service_healthy
+
+  bun-install:
+    image: oven/bun:alpine
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: bun install
+
+  bun-run-dev:
+    image: oven/bun:alpine
+    volumes:
+      - .:/app:ro
+    working_dir: /app
+    command: bun run dev
+    ports:
+      - "3000:3000"
+    environment:
+      - DYNAMODB_ENDPOINT=http://dynamodb:8000
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=local
+      - AWS_SECRET_ACCESS_KEY=local
+    depends_on:
+      dynamodb:
+        condition: service_healthy
+      bun-install:
+        condition: service_completed_successfully

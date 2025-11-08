@@ -1,0 +1,19 @@
+### SETUP ###
+# Install REST Client extension for vscode.
+
+### Variables ###
+@baseUrl = http://localhost:3000
+
+### Requests ###
+
+### Get item
+GET {{baseUrl}}/items/1
+
+### Create item
+POST {{baseUrl}}/items
+Content-Type: application/json
+
+{
+  "id": "1",
+  "name": "Item 1"
+}

@@ -9,11 +9,29 @@
 ### Get item
 GET {{baseUrl}}/items/1
 
-### Create item
+### Create item 1
 POST {{baseUrl}}/items
 Content-Type: application/json
 
 {
   "id": "1",
   "name": "Item 1"
+}
+
+### Create item 2
+POST {{baseUrl}}/items
+Content-Type: application/json
+
+{
+  "id": "2",
+  "name": "Item 2"
+}
+
+### Create invalid item
+POST {{baseUrl}}/items
+Content-Type: application/json
+
+{
+  "id": "2",
+  "krnekaj": "krnekaj"
 }

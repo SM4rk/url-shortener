@@ -38,44 +38,46 @@ try {
   }
 }
 
-Bun.serve({
-  port: 3000,
-  routes: {
-    "/items/:id": {
-      GET: async (req) => {
-        const result = await client.send(
-          new GetItemCommand({
-            TableName: TABLE_NAME,
-            Key: {
-              id: { S: req.params.id },
-            },
-          }),
-        );
+import { Elysia, t } from "elysia";
+import { openapi } from "@elysiajs/openapi";
 
-        if (result.Item) return Response.json(result.Item);
-        else return new Response("NOT_FOUND", { status: 404 });
-      },
+new Elysia()
+  .use(openapi())
+  .get(
+    "/items/:id",
+    async ({ params: { id } }) => {
+      const result = await client.send(
+        new GetItemCommand({
+          TableName: TABLE_NAME,
+          Key: {
+            id: { S: id },
+          },
+        }),
+      );
+
+      return result.Item;
     },
-    "/items": {
-      POST: async (req) => {
-        try {
-          const body = (await req.json()) as { id: string; name: string };
-
-          await client.send(
-            new PutItemCommand({
-              TableName: TABLE_NAME,
-              Item: {
-                id: { S: body.id },
-                name: { S: body.name },
-              },
-            }),
-          );
-
-          return new Response("OK", { status: 200 });
-        } catch {
-          return new Response("BAD_REQUEST", { status: 400 });
-        }
-      },
+    {
+      params: t.Object({
+        id: t.String(),
+      }),
     },
-  },
-});
+  )
+  .post(
+    "/items",
+    async ({ body }) => {
+      await client.send(
+        new PutItemCommand({
+          TableName: TABLE_NAME,
+          Item: { id: { S: body.id }, name: { S: body.name } },
+        }),
+      );
+    },
+    {
+      body: t.Object({
+        id: t.String(),
+        name: t.String(),
+      }),
+    },
+  )
+  .listen(3000);

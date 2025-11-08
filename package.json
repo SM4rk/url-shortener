@@ -2,7 +2,8 @@
   "name": "backend",
   "version": "1.0.0",
   "scripts": {
-    "dev": "docker compose up",
+    "up": "docker compose up",
+    "dev": "bun run index.ts",
     "lint": "eslint . --fix && bun run test:tsc",
     "test:tsc": "tsc --noEmit",
     "test:lint": "eslint ."

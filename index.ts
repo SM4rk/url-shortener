@@ -39,9 +39,11 @@ try {
 }
 
 import { Elysia, t } from "elysia";
+import { cors } from "@elysiajs/cors";
 import { openapi } from "@elysiajs/openapi";
 
 new Elysia()
+  .use(cors())
   .use(openapi())
   .get(
     "/items/:id",

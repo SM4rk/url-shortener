@@ -1,0 +1,22 @@
+import { t } from "elysia";
+
+export namespace UrlModel {
+  export const shortenBody = t.Object({
+    url: t.String({
+      minLength: 1,
+      format: "uri",
+    }),
+    expiresInDays: t.Number({
+      minimum: 1,
+      maximum: 30,
+    }),
+  });
+  export type shortenBody = typeof shortenBody.static;
+
+  export const shortenResponse = t.Object({
+    shortUrl: t.String(),
+    originalUrl: t.String(),
+    expiresAt: t.Number(),
+  });
+  export type shortenResponse = typeof shortenResponse.static;
+}

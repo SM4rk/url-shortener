@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "scripts": {
     "up": "docker compose up",
-    "dev": "bun run index.ts",
+    "dev": "bun run src/index.ts",
     "lint": "eslint . --fix && bun run test:tsc",
     "test:tsc": "tsc --noEmit",
     "test:lint": "eslint ."
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.528.0",
+    "@aws-sdk/lib-dynamodb": "^3.930.0",
     "@elysiajs/cors": "^1.4.0",
     "@elysiajs/openapi": "^1.4.11",
     "elysia": "^1.4.15"

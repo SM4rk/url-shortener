@@ -9,6 +9,22 @@ services:
       interval: 1s
       timeout: 30s
       retries: 10
+  
+  setup-local-dynamodb-tables:
+    image: oven/bun:alpine
+    working_dir: /app/scripts
+    #! Do not use .env file here as this should only be run against local environment
+    environment:
+      - DYNAMODB_ENDPOINT=http://dynamodb:8000
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=local
+      - AWS_SECRET_ACCESS_KEY=local
+    volumes:
+      - .:/app:ro
+    command: sh -c "bun run createLocalDynamoTables.ts"
+    depends_on:
+      dynamodb:
+        condition: service_healthy
 
   dynamodb-admin:
     image: aaronshaf/dynamodb-admin
@@ -35,11 +51,14 @@ services:
     command: bun run dev
     ports:
       - "3000:3000"
+    #! Do not use .env file here as this should only be run against local environment
     environment:
       - DYNAMODB_ENDPOINT=http://dynamodb:8000
       - AWS_REGION=us-east-1
       - AWS_ACCESS_KEY_ID=local
       - AWS_SECRET_ACCESS_KEY=local
+      - PORT=3000
+      - BASE_URL=http://localhost:3000
     depends_on:
       dynamodb:
         condition: service_healthy

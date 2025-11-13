@@ -6,32 +6,58 @@
 
 ### Requests ###
 
-### Get item
-GET {{baseUrl}}/items/1
-
-### Create item 1
-POST {{baseUrl}}/items
+### Create a short URL (expires in 7 days)
+POST {{baseUrl}}/shorten?test=test
 Content-Type: application/json
 
 {
-  "id": "1",
-  "name": "Item 1"
+  "url": "https://example.com",
+  "expiresInDays": 7
 }
 
-### Create item 2
-POST {{baseUrl}}/items
+### Create another short URL (expires in 30 days - maximum)
+POST {{baseUrl}}/shorten
 Content-Type: application/json
 
 {
-  "id": "2",
-  "name": "Item 2"
+  "url": "https://github.com",
+  "expiresInDays": 30
 }
 
-### Create invalid item
-POST {{baseUrl}}/items
+### Redirect to original URL (replace {shortCode} with actual code from above)
+GET {{baseUrl}}/abc1234
+
+### Create short URL with invalid expiration (exceeds 30 days)
+POST {{baseUrl}}/shorten
 Content-Type: application/json
 
 {
-  "id": "2",
-  "krnekaj": "krnekaj"
+  "url": "https://example.com",
+  "expiresInDays": 31
+}
+
+### Create short URL with invalid expiration (less than 1 day)
+POST {{baseUrl}}/shorten
+Content-Type: application/json
+
+{
+  "url": "https://example.com",
+  "expiresInDays": 0
+}
+
+### Create short URL with invalid URL
+POST {{baseUrl}}/shorten
+Content-Type: application/json
+
+{
+  "url": "not-a-valid-url",
+  "expiresInDays": 7
+}
+
+### Create short URL with missing expiration
+POST {{baseUrl}}/shorten
+Content-Type: application/json
+
+{
+  "url": "https://example.com"
 }

@@ -1,0 +1,10 @@
+{
+  "arrowParens": "avoid",
+  "bracketSpacing": true,
+  "plugins": [
+    "prettier-plugin-organize-imports"
+  ],
+  "printWidth": 80,
+  "singleQuote": true,
+  "tabWidth": 2
+}

@@ -1,8 +1,8 @@
 import {
   type CreateTableCommandInput,
   ResourceInUseException,
-} from "@aws-sdk/client-dynamodb";
-import { DynamoClient, DynamoTable } from "@src/services/db/DynamoClient";
+} from '@aws-sdk/client-dynamodb';
+import { DynamoClient, DynamoTable } from '@src/services/db/DynamoClient';
 
 export const TABLES: {
   params: CreateTableCommandInput;
@@ -12,21 +12,21 @@ export const TABLES: {
     params: {
       TableName: DynamoTable.URL,
       AttributeDefinitions: [
-        { AttributeName: "shortCode", AttributeType: "S" },
+        { AttributeName: 'shortCode', AttributeType: 'S' },
       ],
-      KeySchema: [{ AttributeName: "shortCode", KeyType: "HASH" }],
+      KeySchema: [{ AttributeName: 'shortCode', KeyType: 'HASH' }],
     },
-    ttlAttribute: "ttl",
+    ttlAttribute: 'ttl',
   },
 ];
 
 export const createLocalDynamoTables = async (dynamo: DynamoClient) => {
   await Promise.all(
-    TABLES.map(async (table) => {
+    TABLES.map(async table => {
       try {
         const output = await dynamo.createTable({
           ...table.params,
-          BillingMode: "PAY_PER_REQUEST",
+          BillingMode: 'PAY_PER_REQUEST',
         });
         console.info(
           `Created table: ${output.TableDescription?.TableArn}: ${output.$metadata.httpStatusCode}`,

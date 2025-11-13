@@ -2,15 +2,15 @@ import {
   CreateTableCommand,
   DynamoDBClient,
   UpdateTimeToLiveCommand,
-} from "@aws-sdk/client-dynamodb";
+} from '@aws-sdk/client-dynamodb';
 import {
   DynamoDBDocumentClient,
   GetCommand,
   PutCommand,
-} from "@aws-sdk/lib-dynamodb";
+} from '@aws-sdk/lib-dynamodb';
 
 export const DynamoTable = {
-  URL: "Url",
+  URL: 'Url',
 } as const;
 
 export class DynamoClient {
@@ -19,13 +19,13 @@ export class DynamoClient {
 
   constructor() {
     this.DDC = new DynamoDBClient({
-      endpoint: process.env["DYNAMODB_ENDPOINT"],
-      region: process.env["AWS_REGION"],
+      endpoint: process.env['DYNAMODB_ENDPOINT'],
+      region: process.env['AWS_REGION'],
       credentials:
-        process.env["AWS_ACCESS_KEY_ID"] && process.env["AWS_SECRET_ACCESS_KEY"]
+        process.env['AWS_ACCESS_KEY_ID'] && process.env['AWS_SECRET_ACCESS_KEY']
           ? {
-              accessKeyId: process.env["AWS_ACCESS_KEY_ID"],
-              secretAccessKey: process.env["AWS_SECRET_ACCESS_KEY"],
+              accessKeyId: process.env['AWS_ACCESS_KEY_ID'],
+              secretAccessKey: process.env['AWS_SECRET_ACCESS_KEY'],
             }
           : undefined,
     });

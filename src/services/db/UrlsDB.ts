@@ -1,5 +1,5 @@
-import { t, type Static } from "elysia";
-import { DynamoTable, type DynamoClient } from "./DynamoClient";
+import { t, type Static } from 'elysia';
+import { DynamoTable, type DynamoClient } from './DynamoClient';
 
 export const UrlDBItem = t.Object({
   shortCode: t.String(),

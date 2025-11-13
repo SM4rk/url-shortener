@@ -1,20 +1,20 @@
-import Elysia from "elysia";
+import Elysia from 'elysia';
 
 export const ErrorHandler = new Elysia().onError(
-  { as: "global" },
+  { as: 'global' },
   ({ error, code, path, query, request, headers }) => {
-    if (code === "UNKNOWN") {
+    if (code === 'UNKNOWN') {
       console.error(
         error,
         {
-          "user-agent": headers["user-agent"],
+          'user-agent': headers['user-agent'],
           method: request.method,
           path,
           query,
         },
-        "Unhandled error",
+        'Unhandled error',
       );
-      return "INTERNAL_SERVER_ERROR";
+      return 'INTERNAL_SERVER_ERROR';
     }
   },
 );

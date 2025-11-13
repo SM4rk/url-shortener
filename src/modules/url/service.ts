@@ -1,5 +1,5 @@
-import type { UrlModel } from "./model";
-import type { UrlDB, UrlDBItem } from "@src/services/db/UrlsDB";
+import type { UrlDB, UrlDBItem } from '@src/services/db/UrlsDB';
+import type { UrlModel } from './model';
 
 export class UrlService {
   constructor(private urlsDB: UrlDB) {}
@@ -7,8 +7,8 @@ export class UrlService {
   async generateShortUrl(
     originalUrl: string,
     expiresInDays: number,
-  ): Promise<UrlModel.shortenResponse> {
-    let shortCode = "";
+  ): Promise<UrlModel.PostShortenResponse> {
+    let shortCode = '';
     do {
       shortCode = this.generateShortCode();
     } while (await this.urlsDB.item(shortCode));
@@ -27,7 +27,7 @@ export class UrlService {
 
     return {
       originalUrl,
-      shortUrl: `${process.env["BASE_URL"]}/${shortCode}`,
+      shortUrl: `${process.env['BASE_URL']}/${shortCode}`,
       expiresAt: item.expiresAt,
     };
   }

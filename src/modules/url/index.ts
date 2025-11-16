@@ -1,5 +1,5 @@
 import { UrlDB } from '@src/services/db/UrlsDB';
-import { Elysia } from 'elysia';
+import { Elysia, NotFoundError } from 'elysia';
 import { UrlModel } from './model';
 import { UrlService } from './service';
 
@@ -20,10 +20,10 @@ export const url = (urlDB: UrlDB) =>
     )
     .get(
       '/:shortCode',
-      async ({ params: { shortCode }, urlService, status, redirect }) => {
+      async ({ params: { shortCode }, urlService, redirect }) => {
         const originalUrl = await urlService.getOriginalUrl(shortCode);
 
-        if (!originalUrl) return status(404);
+        if (!originalUrl) throw new NotFoundError();
 
         return redirect(originalUrl, 302);
       },

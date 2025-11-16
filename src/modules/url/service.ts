@@ -2,7 +2,7 @@ import type { UrlDB } from '@src/services/db/UrlsDB';
 import type { UrlModel } from './model';
 
 export class UrlService {
-  constructor(private urlsDB: UrlDB) { }
+  constructor(private urlsDB: UrlDB) {}
 
   async generateShortUrl(
     originalUrl: string,

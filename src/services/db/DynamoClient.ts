@@ -7,6 +7,7 @@ import {
   DynamoDBDocumentClient,
   GetCommand,
   PutCommand,
+  QueryCommand,
 } from '@aws-sdk/lib-dynamodb';
 
 export const DynamoTable = {
@@ -51,5 +52,9 @@ export class DynamoClient {
 
   put = async (...params: ConstructorParameters<typeof PutCommand>) => {
     return this.DDDC.send(new PutCommand(...params));
+  };
+
+  query = async (...params: ConstructorParameters<typeof QueryCommand>) => {
+    return this.DDDC.send(new QueryCommand(...params));
   };
 }

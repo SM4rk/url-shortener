@@ -29,4 +29,18 @@ export class UrlDB {
       },
     })) as UrlDBItem;
   }
+
+  async itemByOriginalUrl(originalUrl: string): Promise<UrlDBItem | undefined> {
+    const result = await this.dynamo.query({
+      TableName: DynamoTable.URL,
+      IndexName: 'originalUrl-index',
+      KeyConditionExpression: 'originalUrl = :originalUrl',
+      ExpressionAttributeValues: {
+        ':originalUrl': originalUrl,
+      },
+      Limit: 1,
+    });
+
+    return (result.Items?.[0] as UrlDBItem) || undefined;
+  }
 }

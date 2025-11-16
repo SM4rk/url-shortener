@@ -13,8 +13,18 @@ export const TABLES: {
       TableName: DynamoTable.URL,
       AttributeDefinitions: [
         { AttributeName: 'shortCode', AttributeType: 'S' },
+        { AttributeName: 'originalUrl', AttributeType: 'S' },
       ],
       KeySchema: [{ AttributeName: 'shortCode', KeyType: 'HASH' }],
+      GlobalSecondaryIndexes: [
+        {
+          IndexName: 'originalUrl-index',
+          KeySchema: [{ AttributeName: 'originalUrl', KeyType: 'HASH' }],
+          Projection: {
+            ProjectionType: 'ALL',
+          },
+        },
+      ],
     },
     ttlAttribute: 'ttl',
   },

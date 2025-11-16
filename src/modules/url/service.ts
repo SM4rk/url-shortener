@@ -1,21 +1,27 @@
-import type { UrlDB, UrlDBItem } from '@src/services/db/UrlsDB';
+import type { UrlDB } from '@src/services/db/UrlsDB';
 import type { UrlModel } from './model';
 
 export class UrlService {
-  constructor(private urlsDB: UrlDB) {}
+  constructor(private urlsDB: UrlDB) { }
 
   async generateShortUrl(
     originalUrl: string,
     expiresInDays: number,
   ): Promise<UrlModel.PostShortenResponse> {
+    let item = await this.urlsDB.itemByOriginalUrl(originalUrl);
+
     let shortCode = '';
-    do {
-      shortCode = this.generateShortCode();
-    } while (await this.urlsDB.item(shortCode));
+    if (item) {
+      shortCode = item.shortCode;
+    } else {
+      do {
+        shortCode = this.generateShortCode();
+      } while (await this.urlsDB.item(shortCode));
+    }
 
     const expiresAtInMiliseconds =
       Date.now() + 24 * 60 * 60 * 1000 * expiresInDays;
-    const item: UrlDBItem = {
+    item = {
       shortCode,
       originalUrl,
       createdAt: Date.now(),
@@ -27,7 +33,7 @@ export class UrlService {
 
     return {
       originalUrl,
-      shortUrl: `${process.env['BASE_URL']}/${shortCode}`,
+      shortUrl: `${process.env['BASE_URL']}/${item.shortCode}`,
       expiresAt: item.expiresAt,
     };
   }

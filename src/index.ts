@@ -5,14 +5,17 @@ import { url } from './modules/url';
 import { DynamoClient } from './services/db/DynamoClient';
 import { UrlDB } from './services/db/UrlsDB';
 import { ErrorHandler } from './services/ErrorHandler';
+import { Logger, LogTraffic } from './services/Logger';
 
+const logger = new Logger();
 const dynamo = new DynamoClient();
 const urlDB = new UrlDB(dynamo);
 
 new Elysia()
   .use(cors())
   .use(openapi())
-  .use(ErrorHandler)
+  .use(ErrorHandler(logger))
+  .use(LogTraffic(logger))
   .use(url(urlDB))
   .listen(process.env['PORT']);
 

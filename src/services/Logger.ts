@@ -1,4 +1,4 @@
-import Elysia from 'elysia';
+import { Elysia } from 'elysia';
 
 export class Logger {
   info(...params: unknown[]) {

@@ -1,11 +1,5 @@
-import Elysia, { t } from 'elysia';
+import { Elysia } from 'elysia';
 import type { Logger } from './Logger';
-
-export const ErrorResponse = t.Object({
-  message: t.String(),
-  details: t.Optional(t.String()),
-});
-export type ErrorResponse = typeof ErrorResponse.static;
 
 export const ErrorHandler = (logger: Logger) =>
   new Elysia().onError(

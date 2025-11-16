@@ -3,11 +3,12 @@
 
 ### Variables ###
 @baseUrl = http://localhost:3000
+@shortCode = REPLACE_ME
 
 ### Requests ###
 
-### Create a short URL (expires in 7 days)
-POST {{baseUrl}}/shorten?test=test
+### URL
+POST {{baseUrl}}/shorten
 Content-Type: application/json
 
 {
@@ -15,49 +16,5 @@ Content-Type: application/json
   "expiresInDays": 7
 }
 
-### Create another short URL (expires in 30 days - maximum)
-POST {{baseUrl}}/shorten
-Content-Type: application/json
-
-{
-  "url": "https://github.com",
-  "expiresInDays": 30
-}
-
-### Redirect to original URL (replace {shortCode} with actual code from above)
-GET {{baseUrl}}/abc1234
-
-### Create short URL with invalid expiration (exceeds 30 days)
-POST {{baseUrl}}/shorten
-Content-Type: application/json
-
-{
-  "url": "https://example.com",
-  "expiresInDays": 31
-}
-
-### Create short URL with invalid expiration (less than 1 day)
-POST {{baseUrl}}/shorten
-Content-Type: application/json
-
-{
-  "url": "https://example.com",
-  "expiresInDays": 0
-}
-
-### Create short URL with invalid URL
-POST {{baseUrl}}/shorten
-Content-Type: application/json
-
-{
-  "url": "not-a-valid-url",
-  "expiresInDays": 7
-}
-
-### Create short URL with missing expiration
-POST {{baseUrl}}/shorten
-Content-Type: application/json
-
-{
-  "url": "https://example.com"
-}
+### 
+GET {{baseUrl}}/{{shortCode}}

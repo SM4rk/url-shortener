@@ -1,40 +1,42 @@
 services:
-  dynamodb:
-    image: amazon/dynamodb-local
+  localstack:
+    image: localstack/localstack:latest
     ports:
-      - "8000:8000"
-    command: -jar DynamoDBLocal.jar -sharedDb
-    healthcheck:
-      test: ['CMD-SHELL', 'curl -sI http://localhost:8000/']
-      interval: 1s
-      timeout: 30s
-      retries: 10
-  
-  setup-local-dynamodb-tables:
-    image: oven/bun:alpine
-    working_dir: /app/scripts
-    #! Do not use .env file here as this should only be run against local environment
+      - "4566:4566"
     environment:
-      - DYNAMODB_ENDPOINT=http://dynamodb:8000
-      - AWS_REGION=us-east-1
-      - AWS_ACCESS_KEY_ID=local
-      - AWS_SECRET_ACCESS_KEY=local
+      - DEBUG=1
+      - SERVICES=dynamodb,opensearch,iam,lambda
+      - OPENSEARCH_ENDPOINT_STRATEGY=path
     volumes:
-      - .:/app:ro
-    command: sh -c "bun run createLocalDynamoTables.ts"
+      - "./.localstack:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  terraform:
+    image: hashicorp/terraform:latest
+    volumes:
+      - .:/app
+    working_dir: /app/infrastructure
+    entrypoint: ["./up.sh"]
     depends_on:
-      dynamodb:
+      localstack:
         condition: service_healthy
 
   dynamodb-admin:
     image: aaronshaf/dynamodb-admin
     environment:
-      - DYNAMO_ENDPOINT=http://dynamodb:8000
+      - DYNAMO_ENDPOINT=http://localstack:4566
     ports:
       - 8001:8001
     depends_on:
-      dynamodb:
+      localstack:
         condition: service_healthy
+      terraform:
+        condition: service_completed_successfully
 
   bun-install:
     image: oven/bun:alpine
@@ -53,14 +55,17 @@ services:
       - "3000:3000"
     #! Do not use .env file here as this should only be run against local environment
     environment:
-      - DYNAMODB_ENDPOINT=http://dynamodb:8000
+      - DYNAMODB_ENDPOINT=http://localstack:4566
+      - OPENSEARCH_ENDPOINT=http://localstack:4566/opensearch/us-east-1/url-opensearch
       - AWS_REGION=us-east-1
-      - AWS_ACCESS_KEY_ID=local
-      - AWS_SECRET_ACCESS_KEY=local
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
       - PORT=3000
       - BASE_URL=http://localhost:3000
     depends_on:
-      dynamodb:
+      localstack:
         condition: service_healthy
+      terraform:
+        condition: service_completed_successfully
       bun-install:
         condition: service_completed_successfully

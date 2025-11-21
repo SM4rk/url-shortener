@@ -1,0 +1,42 @@
+import { defaultProvider } from '@aws-sdk/credential-provider-node';
+import { Client } from '@opensearch-project/opensearch';
+import type {
+  Bulk_RequestBody,
+  Bulk_Response,
+  Search_Request,
+  Search_ResponseBody,
+} from '@opensearch-project/opensearch/api/index.js';
+import { AwsSigv4Signer } from '@opensearch-project/opensearch/aws';
+import { UrlDBItem } from '../db/UrlsDB';
+
+export const OpenSearchIndex = {
+  URL: {
+    index: 'url-index',
+    itemType: UrlDBItem,
+  },
+} as const;
+
+export class OpenSearchClient {
+  private readonly client: Client;
+
+  constructor() {
+    this.client = new Client({
+      node: process.env['OPENSEARCH_ENDPOINT'],
+      ...AwsSigv4Signer({
+        region: 'us-east-1',
+        getCredentials: () => {
+          const credentialsProvider = defaultProvider();
+          return credentialsProvider();
+        },
+      }),
+    });
+  }
+
+  async bulk(body: Bulk_RequestBody): Promise<Bulk_Response> {
+    return await this.client.bulk({ body: body });
+  }
+
+  async search(params: Search_Request): Promise<Search_ResponseBody> {
+    return await this.client.search(params).then(({ body }) => body);
+  }
+}

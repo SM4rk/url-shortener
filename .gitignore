@@ -1,1 +1,9 @@
 node_modules
+
+# LocalStack data
+.localstack
+
+# Terraform
+.terraform
+*.tfstate
+*.tfstate.*

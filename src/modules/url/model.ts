@@ -3,7 +3,7 @@ import { t } from 'elysia';
 export namespace UrlModel {
   export const PostShortenBody = t.Object({
     url: t.String({
-      minLength: 1,
+      minLength: 10,
       format: 'uri',
     }),
     expiresInDays: t.Number({

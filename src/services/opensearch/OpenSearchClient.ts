@@ -3,6 +3,8 @@ import { Client } from '@opensearch-project/opensearch';
 import type {
   Bulk_RequestBody,
   Bulk_Response,
+  Count_Request,
+  Count_ResponseBody,
   Search_Request,
   Search_ResponseBody,
 } from '@opensearch-project/opensearch/api/index.js';
@@ -33,10 +35,14 @@ export class OpenSearchClient {
   }
 
   async bulk(body: Bulk_RequestBody): Promise<Bulk_Response> {
-    return await this.client.bulk({ body: body });
+    return await this.client.bulk({ body });
   }
 
   async search(params: Search_Request): Promise<Search_ResponseBody> {
     return await this.client.search(params).then(({ body }) => body);
+  }
+
+  async count(params: Count_Request): Promise<Count_ResponseBody> {
+    return await this.client.count(params).then(({ body }) => body);
   }
 }

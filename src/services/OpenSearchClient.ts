@@ -9,7 +9,7 @@ import type {
   Search_ResponseBody,
 } from '@opensearch-project/opensearch/api/index.js';
 import { AwsSigv4Signer } from '@opensearch-project/opensearch/aws';
-import { UrlDBItem } from '../db/UrlsDB';
+import { UrlDBItem } from './db/UrlsDB';
 
 export const OpenSearchIndex = {
   URL: {

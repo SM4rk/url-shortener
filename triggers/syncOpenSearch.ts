@@ -4,7 +4,7 @@ import type { UrlDBItem } from '@src/services/db/UrlsDB';
 import {
   OpenSearchClient,
   OpenSearchIndex,
-} from '@src/services/opensearch/OpenSearchClient';
+} from '@src/services/OpenSearchClient';
 import type {
   DynamoDBRecord,
   DynamoDBStreamEvent,

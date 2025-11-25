@@ -4,7 +4,11 @@ import { UrlModel } from './model';
 import { UrlService } from './service';
 
 export const url = (urlDB: UrlDB) =>
-  new Elysia()
+  new Elysia({
+    detail: {
+      tags: ['url'],
+    },
+  })
     .decorate({
       urlService: new UrlService(urlDB),
     })
@@ -16,6 +20,9 @@ export const url = (urlDB: UrlDB) =>
       {
         body: UrlModel.PostShortenBody,
         response: UrlModel.PostShortenResponse,
+        detail: {
+          description: 'Create short link',
+        },
       },
     )
     .get(
@@ -29,5 +36,8 @@ export const url = (urlDB: UrlDB) =>
       },
       {
         params: UrlModel.GetParams,
+        detail: {
+          description: 'Redirect to original link',
+        },
       },
     );

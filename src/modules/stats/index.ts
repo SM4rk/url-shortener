@@ -21,7 +21,7 @@ export const stats = (openSearch: OpenSearchClient) =>
       {
         response: StatsModel.GetStatsCountResponse,
         detail: {
-            description: 'Get count of all links in the database',
+          description: 'Get count of all links in the database',
         },
       },
     )

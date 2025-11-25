@@ -1,5 +1,5 @@
 # Current setup is minimal effort terraform file to support local env
-# Production settup would need additional time a bit of fiddeling and mad skilz
+# Production setup would need additional time a bit of fiddling and mad skilz
 terraform {
   required_version = ">= 1.13.5"
 
@@ -12,6 +12,7 @@ terraform {
 }
 
 provider "aws" {
+  #! Do not use .env file here as this should only be run against local environment
   access_key                  = "test"
   secret_key                  = "test"
   region                      = "us-east-1"

@@ -18,11 +18,11 @@ export const OpenSearchIndex = {
   },
 } as const;
 
-export class OpenSearchClient {
-  private readonly client: Client;
+export class OpenSearch {
+  constructor(private readonly client: Client) {}
 
-  constructor() {
-    this.client = new Client({
+  static Client() {
+    return new Client({
       node: process.env['OPENSEARCH_ENDPOINT'],
       ...AwsSigv4Signer({
         region: 'us-east-1',

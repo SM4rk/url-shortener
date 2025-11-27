@@ -1,9 +1,9 @@
-import type { OpenSearchClient } from '@src/services/OpenSearchClient';
+import type { OpenSearch } from '@src/services/OpenSearch';
 import Elysia from 'elysia';
 import { StatsModel } from './model';
 import { StatsService } from './service';
 
-export const stats = (openSearch: OpenSearchClient) =>
+export const stats = (openSearch: OpenSearch) =>
   new Elysia({
     prefix: 'stats',
     detail: {

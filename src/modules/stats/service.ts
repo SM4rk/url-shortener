@@ -1,12 +1,9 @@
 import type { UrlDBItem } from '@src/services/db/UrlDB';
-import {
-  OpenSearchClient,
-  OpenSearchIndex,
-} from '@src/services/OpenSearchClient';
+import { OpenSearch, OpenSearchIndex } from '@src/services/OpenSearch';
 import type { StatsModel } from './model';
 
 export class StatsService {
-  constructor(private openSearch: OpenSearchClient) {}
+  constructor(private openSearch: OpenSearch) {}
 
   async getCountOfAllUrls(): Promise<StatsModel.GetStatsCountResponse> {
     const response = await this.openSearch.count({

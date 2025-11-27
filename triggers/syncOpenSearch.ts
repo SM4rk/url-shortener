@@ -1,17 +1,14 @@
 import { AttributeValue } from '@aws-sdk/client-dynamodb';
 import { unmarshall } from '@aws-sdk/util-dynamodb';
 import type { UrlDBItem } from '@src/services/db/UrlDB';
-import {
-  OpenSearchClient,
-  OpenSearchIndex,
-} from '@src/services/OpenSearchClient';
+import { OpenSearch, OpenSearchIndex } from '@src/services/OpenSearch';
 import type {
   DynamoDBRecord,
   DynamoDBStreamEvent,
   DynamoDBStreamHandler,
 } from 'aws-lambda';
 
-const openSearchClient = new OpenSearchClient();
+const openSearchClient = new OpenSearch(OpenSearch.Client());
 
 export const handler: DynamoDBStreamHandler = async (
   event: DynamoDBStreamEvent,
@@ -21,7 +18,7 @@ export const handler: DynamoDBStreamHandler = async (
 
 export async function syncOpenSearch(
   event: DynamoDBStreamEvent,
-  openSearchClient: OpenSearchClient,
+  openSearchClient: OpenSearch,
 ): Promise<void> {
   const records = new Map<string, DynamoDBRecord>();
   // Group same events and use the latest one

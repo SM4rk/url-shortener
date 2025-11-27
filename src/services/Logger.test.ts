@@ -13,7 +13,7 @@ describe('Test Logger', () => {
 
   it('should log error', () => {
     spyOn(console, 'error').mockImplementationOnce(msg => {
-      expect(msg).toMatchInlineSnapshot(`"error"`)
+      expect(msg).toMatchInlineSnapshot(`"error"`);
     });
 
     logger.error('error');

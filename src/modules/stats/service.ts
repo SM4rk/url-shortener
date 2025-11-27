@@ -1,4 +1,4 @@
-import type { UrlDBItem } from '@src/services/db/UrlsDB';
+import type { UrlDBItem } from '@src/services/db/UrlDB';
 import {
   OpenSearchClient,
   OpenSearchIndex,

@@ -1,4 +1,4 @@
-import { UrlDB } from '@src/services/db/UrlsDB';
+import { UrlDB } from '@src/services/db/UrlDB';
 import { Elysia, NotFoundError } from 'elysia';
 import { UrlModel } from './model';
 import { UrlService } from './service';

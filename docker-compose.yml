@@ -48,12 +48,12 @@ services:
   bun-test:
     image: oven/bun:alpine
     volumes:
-      - .:/app:ro
+      - .:/app
     working_dir: /app
     command: bun test
     depends_on:
       bun-install:
-          condition: service_completed_successfully
+        condition: service_completed_successfully
 
   bun-run-dev:
     image: oven/bun:alpine

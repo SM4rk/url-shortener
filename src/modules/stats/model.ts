@@ -1,4 +1,4 @@
-import { UrlDBItem } from '@src/services/db/UrlsDB';
+import { UrlDBItem } from '@src/services/db/UrlDB';
 import { t } from 'elysia';
 
 export namespace StatsModel {

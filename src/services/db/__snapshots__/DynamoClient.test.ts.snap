@@ -1,0 +1,192 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`Test DynamoClient: should handle get 1`] = `
+GetCommand {
+  "clientCommand": GetItemCommand {
+    "deserialize": [Function: AsyncFunction],
+    "input": {
+      "Key": {
+        "id": "id",
+      },
+      "TableName": "Test",
+    },
+    "middlewareStack": {
+      "add": [Function],
+      "addRelativeTo": [Function],
+      "applyToStack": [Function],
+      "clone": [Function],
+      "concat": [Function],
+      "identify": [Function],
+      "identifyOnResolve": [Function: identifyOnResolve],
+      "remove": [Function],
+      "removeByTag": [Function],
+      "resolve": [Function],
+      "use": [Function],
+    },
+    "schema": undefined,
+    "serialize": [Function: AsyncFunction],
+  },
+  "input": {
+    "Key": {
+      "id": "id",
+    },
+    "TableName": "Test",
+  },
+  "inputKeyNodes": {
+    "Key": {},
+  },
+  "middlewareStack": {
+    "add": [Function],
+    "addRelativeTo": [Function],
+    "applyToStack": [Function],
+    "clone": [Function],
+    "concat": [Function],
+    "identify": [Function],
+    "identifyOnResolve": [Function: identifyOnResolve],
+    "remove": [Function],
+    "removeByTag": [Function],
+    "resolve": [Function],
+    "use": [Function],
+  },
+  "outputKeyNodes": {
+    "Item": {},
+  },
+  "schema": undefined,
+}
+`;
+
+exports[`Test DynamoClient: should handle put 1`] = `
+PutCommand {
+  "clientCommand": PutItemCommand {
+    "deserialize": [Function: AsyncFunction],
+    "input": {
+      "Item": {
+        "id": "id",
+      },
+      "TableName": "Test",
+    },
+    "middlewareStack": {
+      "add": [Function],
+      "addRelativeTo": [Function],
+      "applyToStack": [Function],
+      "clone": [Function],
+      "concat": [Function],
+      "identify": [Function],
+      "identifyOnResolve": [Function: identifyOnResolve],
+      "remove": [Function],
+      "removeByTag": [Function],
+      "resolve": [Function],
+      "use": [Function],
+    },
+    "schema": undefined,
+    "serialize": [Function: AsyncFunction],
+  },
+  "input": {
+    "Item": {
+      "id": "id",
+    },
+    "TableName": "Test",
+  },
+  "inputKeyNodes": {
+    "Expected": {
+      "*": {
+        "AttributeValueList": [],
+        "Value": null,
+      },
+    },
+    "ExpressionAttributeValues": {},
+    "Item": {},
+  },
+  "middlewareStack": {
+    "add": [Function],
+    "addRelativeTo": [Function],
+    "applyToStack": [Function],
+    "clone": [Function],
+    "concat": [Function],
+    "identify": [Function],
+    "identifyOnResolve": [Function: identifyOnResolve],
+    "remove": [Function],
+    "removeByTag": [Function],
+    "resolve": [Function],
+    "use": [Function],
+  },
+  "outputKeyNodes": {
+    "Attributes": {},
+    "ItemCollectionMetrics": {
+      "ItemCollectionKey": {},
+    },
+  },
+  "schema": undefined,
+}
+`;
+
+exports[`Test DynamoClient: should handle query 1`] = `
+QueryCommand {
+  "clientCommand": QueryCommand {
+    "deserialize": [Function: AsyncFunction],
+    "input": {
+      "ExpressionAttributeValues": {
+        ":id": "id",
+      },
+      "KeyConditionExpression": "id = :id",
+      "TableName": "Test",
+    },
+    "middlewareStack": {
+      "add": [Function],
+      "addRelativeTo": [Function],
+      "applyToStack": [Function],
+      "clone": [Function],
+      "concat": [Function],
+      "identify": [Function],
+      "identifyOnResolve": [Function: identifyOnResolve],
+      "remove": [Function],
+      "removeByTag": [Function],
+      "resolve": [Function],
+      "use": [Function],
+    },
+    "schema": undefined,
+    "serialize": [Function: AsyncFunction],
+  },
+  "input": {
+    "ExpressionAttributeValues": {
+      ":id": "id",
+    },
+    "KeyConditionExpression": "id = :id",
+    "TableName": "Test",
+  },
+  "inputKeyNodes": {
+    "ExclusiveStartKey": {},
+    "ExpressionAttributeValues": {},
+    "KeyConditions": {
+      "*": {
+        "AttributeValueList": [],
+      },
+    },
+    "QueryFilter": {
+      "*": {
+        "AttributeValueList": [],
+      },
+    },
+  },
+  "middlewareStack": {
+    "add": [Function],
+    "addRelativeTo": [Function],
+    "applyToStack": [Function],
+    "clone": [Function],
+    "concat": [Function],
+    "identify": [Function],
+    "identifyOnResolve": [Function: identifyOnResolve],
+    "remove": [Function],
+    "removeByTag": [Function],
+    "resolve": [Function],
+    "use": [Function],
+  },
+  "outputKeyNodes": {
+    "Items": {
+      "*": {},
+    },
+    "LastEvaluatedKey": {},
+  },
+  "schema": undefined,
+}
+`;

@@ -1,6 +1,6 @@
 import { AttributeValue } from '@aws-sdk/client-dynamodb';
 import { unmarshall } from '@aws-sdk/util-dynamodb';
-import type { UrlDBItem } from '@src/services/db/UrlsDB';
+import type { UrlDBItem } from '@src/services/db/UrlDB';
 import {
   OpenSearchClient,
   OpenSearchIndex,

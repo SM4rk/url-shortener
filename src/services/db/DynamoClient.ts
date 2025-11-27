@@ -1,8 +1,4 @@
-import {
-  CreateTableCommand,
-  DynamoDBClient,
-  UpdateTimeToLiveCommand,
-} from '@aws-sdk/client-dynamodb';
+import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import {
   DynamoDBDocumentClient,
   GetCommand,
@@ -15,11 +11,10 @@ export const DynamoTable = {
 } as const;
 
 export class DynamoClient {
-  private readonly DDC: DynamoDBClient;
-  private readonly DDDC: DynamoDBDocumentClient;
+  constructor(private readonly DDDC: DynamoDBDocumentClient) {}
 
-  constructor() {
-    this.DDC = new DynamoDBClient({
+  static DDDC() {
+    const DDC = new DynamoDBClient({
       endpoint: process.env['DYNAMODB_ENDPOINT'],
       region: process.env['AWS_REGION'],
       credentials:
@@ -31,20 +26,8 @@ export class DynamoClient {
           : undefined,
     });
 
-    this.DDDC = DynamoDBDocumentClient.from(this.DDC);
+    return DynamoDBDocumentClient.from(DDC);
   }
-
-  createTable = async (
-    ...params: ConstructorParameters<typeof CreateTableCommand>
-  ) => {
-    return this.DDC.send(new CreateTableCommand(...params));
-  };
-
-  enableTTL = async (
-    ...params: ConstructorParameters<typeof UpdateTimeToLiveCommand>
-  ) => {
-    return this.DDC.send(new UpdateTimeToLiveCommand(...params));
-  };
 
   get = async (...params: ConstructorParameters<typeof GetCommand>) => {
     return this.DDDC.send(new GetCommand(...params)).then(({ Item }) => Item);

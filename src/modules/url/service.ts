@@ -1,4 +1,4 @@
-import type { UrlDB } from '@src/services/db/UrlsDB';
+import type { UrlDB } from '@src/services/db/UrlDB';
 import type { UrlModel } from './model';
 
 export class UrlService {

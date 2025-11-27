@@ -45,6 +45,16 @@ services:
     working_dir: /app
     command: bun install
 
+  bun-test:
+    image: oven/bun:alpine
+    volumes:
+      - .:/app:ro
+    working_dir: /app
+    command: bun test
+    depends_on:
+      bun-install:
+          condition: service_completed_successfully
+
   bun-run-dev:
     image: oven/bun:alpine
     volumes:

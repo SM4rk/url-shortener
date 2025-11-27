@@ -6,7 +6,7 @@ export class Logger {
   }
 
   error(...params: unknown[]) {
-    console.info(...params);
+    console.error(...params);
   }
 }
 

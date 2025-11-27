@@ -10,14 +10,13 @@ export const ErrorHandler = (logger: Logger) =>
           set.status = 400;
           return {
             message: 'Validation error',
-            details: error.message,
+            details: JSON.parse(error.message).summary,
           };
 
         case 'PARSE':
           set.status = 400;
           return {
             message: 'Parse error',
-            details: error.message,
           };
 
         case 'NOT_FOUND':
